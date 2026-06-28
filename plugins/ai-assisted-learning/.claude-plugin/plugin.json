@@ -1,0 +1,9 @@
+{
+  "name": "ai-assisted-learning",
+  "version": "0.1.0",
+  "description": "Transform books, papers, docs, and transcripts into source-faithful HTML learning experiences.",
+  "author": {
+    "name": "Faiz Mohammed"
+  },
+  "skills": "./skills/"
+}

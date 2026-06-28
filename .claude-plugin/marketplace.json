@@ -1,0 +1,19 @@
+{
+  "name": "ai-assisted-learning",
+  "owner": {
+    "name": "Faiz Mohammed"
+  },
+  "description": "Marketplace for the AI Assisted Learning plugin.",
+  "plugins": [
+    {
+      "name": "ai-assisted-learning",
+      "source": "./plugins/ai-assisted-learning",
+      "category": "Education",
+      "description": "Turn source material into active HTML study packages.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Faiz Mohammed"
+      }
+    }
+  ]
+}
