@@ -2,7 +2,7 @@
 
 Create the user-facing deliverable as an `.html` file unless the user explicitly asks for a different file format only. Markdown may be used as an intermediate draft, but the final learning package should be HTML.
 
-Use these headings unless the user asks for a different structure. In HTML, preserve the same section names as visible headings and use semantic sections, readable responsive styling, and accessible alt text for diagrams/images.
+Use these headings unless the user asks for a different structure. In HTML, preserve the same section names as visible headings and use semantic sections, readable responsive styling, and accessible alt text for diagrams/images. If a frontend design pass is performed, the visible interface may use more polished microcopy, but the required sections must remain present and discoverable.
 
 ## Chapter orientation
 
@@ -29,7 +29,9 @@ Include where present:
 
 ## Concept map
 
-Show concepts and relationships using an `.excalidraw` diagram created with the `excalidraw-diagram` skill whenever a generated diagram is useful. In the HTML package, link the `.excalidraw` file and provide a concise text explanation of what to notice. Use Mermaid only if the user asks for it or Excalidraw is unavailable.
+Show concepts and relationships using an `.excalidraw` diagram created with the `excalidraw-diagram` skill whenever an editable generated diagram is useful. In the HTML package, link the `.excalidraw` file and provide a concise text explanation of what to notice.
+
+When the concept map should look like a professional embeddable slide image, use the bundled `enterprise-architecture-diagram` skill to generate a 16:9 architecture-style or system-map image. Embed the inspected image directly in the HTML with alt text, and keep the `.excalidraw` artifact as an optional editable companion when useful. Use Mermaid only if the user asks for it or the preferred diagram tools are unavailable.
 
 ## Key concepts
 
@@ -49,7 +51,7 @@ For each visual:
 
 - purpose
 - provenance: source, generated, or external supplement
-- diagram, image, or linked `.excalidraw` file
+- embedded image, diagram, or linked `.excalidraw` file
 - guided explanation of what to notice
 - source and license when external
 - alt text
@@ -83,6 +85,8 @@ List the most important prompts to review later. Suggested default intervals: ne
 ## Source trail
 
 Map important claims and concepts to page, section, timestamp, or file location. Separate supplemental sources.
+
+Use learner-facing provenance labels. Prefer **Teaching note** over raw internal labels such as "AI explanation" in the visible interface, while still making clear what is source-derived and what was added for explanation.
 
 ## Coverage report
 

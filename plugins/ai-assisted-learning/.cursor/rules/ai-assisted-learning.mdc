@@ -12,10 +12,12 @@ Use this rule when the user asks to learn, study, understand, summarize, teach, 
 ## Core Rules
 
 - Preserve source fidelity before adding explanations.
-- Clearly label material as **Source-derived**, **AI explanation**, or **External supplement**.
+- Clearly label material as **Source-derived**, **Teaching note**, or **External supplement**. Keep learner-facing labels polished rather than prompt-like.
 - Do not omit meaningful headings, figures, tables, examples, conclusions, caveats, definitions, mechanisms, evidence, or review material silently.
 - Create a user-facing `.html` file for every chapter, book, paper, transcript, or documentation learning package unless the user explicitly asks for a different file format only.
-- Use `.excalidraw` files for generated diagrams when possible. Link the `.excalidraw` file from the HTML package and include alt text plus what to notice.
+- Use `.excalidraw` files for editable generated diagrams when possible. Link the `.excalidraw` file from the HTML package and include alt text plus what to notice.
+- Use the bundled `enterprise-architecture-diagram` skill when a polished embeddable 16:9 image diagram is a better learner-facing artifact than an editable canvas. Inspect the generated image before embedding it.
+- Use the bundled `frontend-design` skill for the final HTML design pass when available. Preserve source fidelity and required sections while avoiding generic SaaS-card layouts, default visual styling, hidden fallback diagrams, and prompt-scaffolding wording.
 - For generated bitmap images, visual concepts, hero imagery, or section-specific design references, delegate to a sub-agent when the environment supports sub-agents. The main agent remains responsible for source fidelity, final selection, provenance labels, alt text, and rejecting decorative or misleading images.
 - End with active retention support: learner-generated explanation, concise recap, retrieval prompts, one transfer/application task, and suggested review intervals.
 
@@ -25,6 +27,6 @@ Use this rule when the user asks to learn, study, understand, summarize, teach, 
 2. Build a chapter or resource inventory before summarizing.
 3. Create the required learning package sections: orientation, complete summary, concept map, key concepts, visuals, worked examples, misconceptions, knowledge checks, application, retention plan, source trail, and coverage report.
 4. Verify source fidelity and coverage before finalizing.
-5. Verify HTML layout for readable responsive design, source labels, local links/assets, and no content overlap.
+5. Verify HTML layout for readable responsive design, source labels, local links/assets, embedded images, and no content overlap.
 
 For the complete canonical instructions, use the plugin skill at `skills/ai-assisted-learning/SKILL.md`.

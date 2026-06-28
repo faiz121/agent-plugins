@@ -3,7 +3,7 @@ name: ai-assisted-learning
 description: Transform books, PDFs, chapters, papers, documentation, transcripts, and technical resources into accurate, visual, interactive learning experiences. Use when a user asks to learn, study, understand, summarize, teach, visualize, create a study guide from, or retain material from a resource. Also use for chapter summaries, concept maps, worked examples, quizzes, misconception checks, and supplemental visual research. Do not use for a simple one-paragraph summary when no learning workflow is requested.
 metadata:
   author: Faiz Mohammed
-  version: 1.0.3
+  version: 1.0.5
   category: education
   tags: [learning, tutoring, pdf, books, visualization, retention]
 ---
@@ -15,7 +15,7 @@ Transform a source into a faithful and effective learning experience. Do not beh
 ## Core rules
 
 1. Preserve source fidelity before adding explanations.
-2. Clearly label material as **Source-derived**, **AI explanation**, or **External supplement**.
+2. Clearly label material as **Source-derived**, **Teaching note**, or **External supplement**. Use "Teaching note" for explanatory material added by the agent; avoid user-facing labels that make the package feel like a prompt artifact.
 3. Never sacrifice important claims, qualifications, definitions, mechanisms, evidence, examples, or limitations merely to make a chapter summary short.
 4. Use visuals only when they clarify structure, process, comparison, causality, hierarchy, scale, spatial relationships, or change.
 5. Make learning active through retrieval, prediction, self-explanation, worked examples, application, feedback, and later review.
@@ -62,6 +62,8 @@ Create a user-facing `.html` file for every chapter, book, paper, transcript, or
 
 For summaries, first build an inventory from every meaningful heading, figure, table, emphasized term, example, conclusion, and review section. Then map each inventory item to the summary or explicitly mark it nonessential. Never omit silently.
 
+Use the bundled `frontend-design` skill for the final HTML design pass. The design pass must preserve the learning structure and source labels while making the package feel intentionally designed for the source domain. Avoid generic SaaS-card layouts, default system-font styling, overused purple/blue gradients, and visible scaffolding language. Choose a clear aesthetic direction, verify responsive readability, and keep diagrams/images integrated rather than dangling as plain links.
+
 ### 5. Decide whether a visual is needed
 
 Consult `references/visual-strategy.md`.
@@ -69,11 +71,14 @@ Consult `references/visual-strategy.md`.
 Priority order:
 
 1. Reuse a suitable source visual.
-2. Create an original `.excalidraw` diagram with the `excalidraw-diagram` skill when the relationship is clear and can be represented accurately.
-3. Retrieve an external visual only when it provides genuine pedagogical value not easily recreated.
-4. Use no visual when text or a compact example is clearer.
+2. Create an original editable `.excalidraw` diagram with the `excalidraw-diagram` skill when the relationship is clear and the learner or author benefits from editing the structure.
+3. Generate a polished image diagram with the bundled `enterprise-architecture-diagram` skill when the lesson needs a professional, embeddable 16:9 system map, process map, architecture view, taxonomy, dependency graph, or data-flow style visual.
+4. Retrieve an external visual only when it provides genuine pedagogical value not easily recreated.
+5. Use no visual when text or a compact example is clearer.
 
-For generated diagrams, prefer `.excalidraw` files over Mermaid, ASCII, or generic inline flowcharts. Use Mermaid only as a quick draft, a fallback when the Excalidraw skill is unavailable, or when the user explicitly asks for Mermaid. In the final HTML learning package, link each `.excalidraw` file and include a short guided explanation and alt text.
+For editable generated diagrams, prefer `.excalidraw` files over Mermaid, ASCII, or generic inline flowcharts. Use Mermaid only as a quick draft, a fallback when Excalidraw is unavailable, or when the user explicitly asks for Mermaid. In the final HTML learning package, link each `.excalidraw` file and include a short guided explanation and alt text.
+
+For polished generated image diagrams, use the bundled `enterprise-architecture-diagram` skill. Treat the output as an **AI-generated explanatory diagram**, inspect it for label accuracy and invented details before embedding, copy the image into the deliverable folder when needed, and embed it with a normal `<img>` tag plus alt text. Keep the editable Excalidraw file as a companion artifact when editability matters.
 
 For generated bitmap images, visual concepts, hero imagery, or section-specific design references, use a sub-agent when sub-agent tools are available. Delegate a narrow visual task such as "produce the image-generation brief and asset plan for this learning package" or "generate/inspect the visual concept for these sections." The main agent remains responsible for source fidelity, final selection, provenance labels, alt text, and deciding whether the generated image genuinely improves learning. If sub-agent tools are unavailable, proceed directly and state the limitation.
 
@@ -114,6 +119,8 @@ python scripts/validate_lesson.py path/to/lesson.md
 Fix all reported errors. Review warnings rather than blindly suppressing them.
 
 For HTML learning packages, inspect the generated file for complete required sections, valid source labels, readable responsive layout, non-overlapping content, and working local links/assets where applicable.
+
+If `frontend-design` was used, also verify that the HTML no longer contains obvious placeholder styling, generic component scaffolding, hidden fallback diagrams, broken image references, or visible "AI-generated" wording where a learner-facing "Teaching note" label would be clearer.
 
 For `.excalidraw` diagrams, verify by reading the `.excalidraw` JSON directly: confirm valid Excalidraw structure, readable text fields, sensible element positions/sizes, clean arrows or lines, no obvious overlaps from bounding boxes, and source-accurate labels. Do not require a Playwright screenshot for this verification. If a renderer is already available, rendering is optional rather than mandatory.
 

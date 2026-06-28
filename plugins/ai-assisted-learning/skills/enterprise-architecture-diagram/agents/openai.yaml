@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enterprise Architecture Diagram"
+  short_description: "Generate polished architecture diagram images"
+  default_prompt: "Use $enterprise-architecture-diagram to generate a polished cloud topology diagram from this architecture brief."

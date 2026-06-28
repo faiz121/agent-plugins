@@ -10,7 +10,7 @@
       "source": "./plugins/ai-assisted-learning",
       "category": "Education",
       "description": "Turn source material into active HTML study packages.",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "author": {
         "name": "Faiz Mohammed"
       }
