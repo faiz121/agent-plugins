@@ -1,6 +1,6 @@
 {
   "name": "ai-assisted-learning",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Transform books, papers, docs, and transcripts into source-faithful HTML learning experiences.",
   "author": {
     "name": "Faiz Mohammed"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "AI Assisted Learning",
     "shortDescription": "Turn source material into active HTML study packages.",
-    "longDescription": "AI Assisted Learning creates faithful, visual, active learning packages from books, papers, documentation, transcripts, and technical resources. It preserves source coverage, labels source-derived versus AI explanations, uses Excalidraw for diagrams, delegates generated imagery to sub-agents when available, and produces user-facing HTML deliverables by default.",
+    "longDescription": "AI Assisted Learning creates faithful, visual, active learning packages from books, papers, documentation, transcripts, and technical resources. It preserves source coverage, uses learner-facing source labels, supports editable Excalidraw diagrams, bundles enterprise-architecture-diagram for polished embeddable maps, bundles frontend-design for a final HTML design pass, delegates generated imagery to sub-agents when available, and produces user-facing HTML deliverables by default.",
     "developerName": "Faiz Mohammed",
     "category": "Education",
     "capabilities": [

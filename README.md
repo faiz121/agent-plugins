@@ -6,7 +6,9 @@ Transform books, papers, documentation, transcripts, and technical resources int
 
 - Preserves source fidelity before adding explanation.
 - Produces user-facing `.html` learning packages by default.
-- Uses `.excalidraw` files for generated diagrams.
+- Uses `.excalidraw` files for editable generated diagrams.
+- Bundles `enterprise-architecture-diagram` for polished 16:9 embeddable learning maps.
+- Bundles `frontend-design` for a final HTML design pass that avoids generic study-guide UI.
 - Delegates generated bitmap imagery and visual concept work to sub-agents when available.
 - Includes active learning: worked examples, misconceptions, knowledge checks, application tasks, source trail, coverage report, and retention plan.
 
